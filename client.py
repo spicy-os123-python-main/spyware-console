@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "console" / "data"
 TOKEN_FILE = DATA_DIR / "internal_token"
 PREFS_FILE = DATA_DIR / "prefs.json"
-BASE_URL = os.environ.get("SPYWARE_CONSOLE_URL", "http://127.0.0.1:8080").rstrip("/")
+BASE_URL = os.environ.get("SPYWARE_CONSOLE_URL", "http://127.0.0.1:8090").rstrip("/")
 
 _queue = None
 _worker_task = None

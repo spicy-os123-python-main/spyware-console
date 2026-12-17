@@ -1,8 +1,8 @@
 """SPYWARE Console HTTP server.
 
-Runs as a standalone daemon on 127.0.0.1:8080. The Tailscale Funnel in front
-of it publishes the HTTPS URL. The selfbot talks to the internal endpoints
-with a local token kept in the private data directory.
+Runs as a standalone daemon on 127.0.0.1:8090. An HTTPS reverse proxy or
+tunnel in front of it publishes the public URL. The selfbot talks to the
+internal endpoints with a local token kept in the private data directory.
 """
 
 import argparse
@@ -45,7 +45,7 @@ class ApiError(Exception):
 
 
 class ConsoleServer:
-    def __init__(self, root, data_dir=None, host: str = "127.0.0.1", port: int = 8080):
+    def __init__(self, root, data_dir=None, host: str = "127.0.0.1", port: int = 8090):
         self.root = Path(root).resolve()
         self.data_dir = Path(data_dir).resolve() if data_dir else Path(__file__).resolve().parent / "data"
         self.static_dir = Path(__file__).resolve().parent / "static"
@@ -701,7 +701,7 @@ class ConsoleServer:
 def main(argv=None):
     parser = argparse.ArgumentParser(description="SPYWARE console server")
     parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=8080)
+    parser.add_argument("--port", type=int, default=8090)
     parser.add_argument(
         "--root",
         default=os.environ.get("SPYWARE_ROOT", str(Path(__file__).resolve().parent.parent)),

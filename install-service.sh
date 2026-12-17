@@ -4,7 +4,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-CONSOLE_PORT="${CONSOLE_PORT:-8080}"
+CONSOLE_PORT="${CONSOLE_PORT:-8090}"
 SERVICE="${SERVICE_NAME:-spyware-console}"
 PYTHON="${PYTHON:-$ROOT/venv/bin/python}"
 
