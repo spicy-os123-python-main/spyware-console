@@ -1,0 +1,25 @@
+{
+  "name": "SPYWARE Console",
+  "short_name": "SPYWARE",
+  "description": "Self-hosted selfbot console with push alerts, live logs and controls.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090c09",
+  "theme_color": "#090c09",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

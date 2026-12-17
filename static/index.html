@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090c09">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Self-hosted selfbot console with push alerts, live logs and controls.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SPYWARE — Console</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SPYWARE">
+  <link rel="stylesheet" href="/assets/css/base.css?v=1">
+  <link rel="stylesheet" href="/assets/css/app.css?v=1">
+  <script src="/assets/js/app.js?v=1" defer></script>
+</head>
+<body class="app-body">
+  <svg class="svg-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-logo" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M17 47 47 17" stroke="var(--acid)" stroke-width="4.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path d="M2.5 12s3.6-6.5 9.5-6.5S21.5 12 21.5 12 17.9 18.5 12 18.5 2.5 12 2.5 12Z"/>
+      <circle cx="12" cy="12" r="2.7"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 6.5-2.5 8h17c0-1.5-2.5-2-2.5-8Z"/>
+      <path d="M10 20.2a2.2 2.2 0 0 0 4 0"/>
+    </symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24">
+      <path d="M3 6h18M3 12h18M3 18h18"/>
+      <circle cx="9" cy="6" r="2.3" fill="#0d110d"/>
+      <circle cx="15" cy="12" r="2.3" fill="#0d110d"/>
+      <circle cx="7" cy="18" r="2.3" fill="#0d110d"/>
+    </symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24">
+      <path d="M2.5 12h4l2.5-7 5 14 2.5-7h5"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <rect x="7" y="2.5" width="10" height="19" rx="2"/>
+      <path d="M11 18.5h2"/>
+    </symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24">
+      <path d="M9.5 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20h4"/>
+      <path d="M15.5 16.5 20 12l-4.5-4.5M20 12H9"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3 19 6v5.5c0 4.4-2.9 7.6-7 9.5-4.1-1.9-7-5.1-7-9.5V6l7-3Z"/>
+      <path d="m9 12 2.2 2.2L15.2 10"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4.5 12h14M13 6.5 18.5 12 13 17.5"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="11" height="11" rx="2"/>
+      <path d="M5 15V6a2 2 0 0 1 2-2h9"/>
+    </symbol>
+    <symbol id="i-install" viewBox="0 0 24 24">
+      <path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/>
+    </symbol>
+  </svg>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="SPYWARE console home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#i-logo"/></svg></span>
+      <span class="brand-word">
+        <span class="brand-name">SPYWARE</span>
+        <span class="brand-sub">Control console</span>
+      </span>
+    </a>
+
+    <p class="side-kicker mono-label">Navigation</p>
+    <nav class="side-nav" aria-label="Console sections">
+      <button class="nav-item is-active" type="button" data-route="overview" aria-current="page">
+        <span class="nav-index">01</span><span class="nav-label">Overview</span>
+      </button>
+      <button class="nav-item" type="button" data-route="alerts">
+        <span class="nav-index">02</span><span class="nav-label">Alerts</span><span class="nav-badge" id="nav-unread" hidden>0</span>
+      </button>
+      <button class="nav-item" type="button" data-route="controls">
+        <span class="nav-index">03</span><span class="nav-label">Controls</span>
+      </button>
+      <button class="nav-item" type="button" data-route="activity">
+        <span class="nav-index">04</span><span class="nav-label">Activity</span>
+      </button>
+      <button class="nav-item" type="button" data-route="device">
+        <span class="nav-index">05</span><span class="nav-label">Device</span>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="node-card">
+        <span class="status-dot" id="side-dot"></span>
+        <div class="node-text">
+          <span class="mono-label">Node state</span>
+          <strong id="side-status">Connecting</strong>
+        </div>
+      </div>
+      <button class="icon-btn" type="button" id="logout-btn" title="Sign out" aria-label="Sign out">
+        <svg class="icon"><use href="#i-logout"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <a class="brand brand--compact" href="#overview" aria-label="SPYWARE console home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#i-logo"/></svg></span>
+      <span class="brand-name">SPYWARE</span>
+    </a>
+    <div class="topbar-right">
+      <span class="status-dot" id="top-dot"></span>
+      <span class="mono-label" id="top-status">Connecting</span>
+      <button class="icon-btn" type="button" id="logout-btn-mobile" aria-label="Sign out">
+        <svg class="icon"><use href="#i-logout"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- ============================================================ OVERVIEW -->
+    <section class="view is-active" id="view-overview" data-view="overview">
+      <header class="page-head">
+        <div class="page-head-copy">
+          <p class="eyebrow">Overview <span class="slash">/</span> live operations</p>
+          <h1 id="ov-title">All quiet, <em>for now.</em></h1>
+          <p class="lede" id="ov-lede">Waiting for the first status report from the bot.</p>
+        </div>
+        <div class="head-aside">
+          <span class="mono-label">Local time</span>
+          <span class="clock" id="clock">--:--:--</span>
+        </div>
+      </header>
+
+      <section class="status-band bracket" aria-label="Bot connection">
+        <div class="status-main">
+          <span class="beacon" id="ov-beacon"></span>
+          <div>
+            <p class="mono-label">Discord link</p>
+            <p class="status-word" id="ov-status">STANDBY</p>
+          </div>
+        </div>
+        <dl class="status-facts">
+          <div><dt class="mono-label">Uptime</dt><dd id="ov-uptime">–</dd></div>
+          <div><dt class="mono-label">Last heartbeat</dt><dd id="ov-seen">–</dd></div>
+          <div><dt class="mono-label">Push devices</dt><dd id="ov-devices">0</dd></div>
+        </dl>
+      </section>
+
+      <section class="scoreboard" aria-label="Bot summary">
+        <div class="score">
+          <span class="mono-label">Farm</span>
+          <strong class="score-value" id="ov-farm">OFF</strong>
+          <span class="score-note" id="ov-farm-note">Auto work &amp; dailies</span>
+        </div>
+        <div class="score">
+          <span class="mono-label">Roulette</span>
+          <strong class="score-value" id="ov-roulette">OFF</strong>
+          <span class="score-note" id="ov-roulette-note">Auto betting loop</span>
+        </div>
+        <div class="score">
+          <span class="mono-label">Presence</span>
+          <strong class="score-value" id="ov-afk">ACTIVE</strong>
+          <span class="score-note" id="ov-afk-note">AFK auto-reply</span>
+        </div>
+        <div class="score">
+          <span class="mono-label">Unread</span>
+          <strong class="score-value" id="ov-unread">0</strong>
+          <span class="score-note">Signals since last check</span>
+        </div>
+      </section>
+
+      <div class="quick-actions">
+        <span class="mono-label">Quick switch</span>
+        <div class="quick-buttons">
+          <button class="chip-btn" type="button" id="quick-farm"><span class="chip-led"></span><span id="quick-farm-label">Farm</span></button>
+          <button class="chip-btn" type="button" id="quick-roulette"><span class="chip-led"></span><span id="quick-roulette-label">Roulette</span></button>
+          <button class="chip-btn" type="button" id="quick-afk"><span class="chip-led"></span><span id="quick-afk-label">AFK</span></button>
+        </div>
+      </div>
+
+      <div class="split">
+        <section class="panel" aria-labelledby="ov-signals-title">
+          <header class="panel-head">
+            <h2 class="panel-title" id="ov-signals-title"><span class="num">01</span> Recent signals</h2>
+            <button class="text-link" type="button" data-goto="alerts">Open inbox <svg class="icon icon-sm"><use href="#i-arrow"/></svg></button>
+          </header>
+          <div class="signal-list" id="ov-alerts"></div>
+        </section>
+
+        <section class="panel panel--terminal" aria-labelledby="ov-tail-title">
+          <header class="panel-head">
+            <h2 class="panel-title" id="ov-tail-title"><span class="num">02</span> Live tail</h2>
+            <button class="text-link" type="button" data-goto="activity">Full stream <svg class="icon icon-sm"><use href="#i-arrow"/></svg></button>
+          </header>
+          <div class="tail" id="ov-log" aria-live="off"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================================================== ALERTS -->
+    <section class="view" id="view-alerts" data-view="alerts">
+      <header class="page-head">
+        <div class="page-head-copy">
+          <p class="eyebrow">Alerts <span class="slash">/</span> signal inbox</p>
+          <h1>Nothing slips <em>past you.</em></h1>
+          <p class="lede">Push alerts for DMs, mentions and keywords. They arrive on this device even when Discord stays silent.</p>
+        </div>
+      </header>
+
+      <div class="grid-2">
+        <section class="panel" aria-labelledby="push-title">
+          <header class="panel-head">
+            <h2 class="panel-title" id="push-title"><span class="num">01</span> This device</h2>
+          </header>
+          <p class="panel-lede">Turn this browser into a pager. Notifications are delivered through Web Push and work while the console is closed.</p>
+          <div class="push-state">
+            <span class="push-dot" id="push-dot"></span>
+            <span id="push-state-text">Checking notification support…</span>
+          </div>
+          <p class="hint" id="push-hint" hidden></p>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" id="push-enable">Enable notifications</button>
+            <button class="btn btn-ghost" type="button" id="push-test">Send test</button>
+          </div>
+          <p class="note mono-label" id="push-devices-note">—</p>
+        </section>
+
+        <section class="panel" aria-labelledby="filters-title">
+          <header class="panel-head">
+            <h2 class="panel-title" id="filters-title"><span class="num">02</span> What to forward</h2>
+          </header>
+          <form id="prefs-form" novalidate>
+            <label class="switch-row">
+              <input class="switch-input" type="checkbox" id="pref-dm">
+              <span class="switch" aria-hidden="true"></span>
+              <span class="switch-copy"><strong>Direct messages</strong><small>Any DM from another account.</small></span>
+            </label>
+            <label class="switch-row">
+              <input class="switch-input" type="checkbox" id="pref-mention">
+              <span class="switch" aria-hidden="true"></span>
+              <span class="switch-copy"><strong>Mentions</strong><small>Messages that ping your account in a server.</small></span>
+            </label>
+            <label class="switch-row">
+              <input class="switch-input" type="checkbox" id="pref-keyword">
+              <span class="switch" aria-hidden="true"></span>
+              <span class="switch-copy"><strong>Keywords</strong><small>Any message that contains one of your words.</small></span>
+            </label>
+            <label class="field field--spaced">
+              <span class="field-label">Keyword list</span>
+              <input class="input" type="text" id="pref-keywords" placeholder="invoice, deadline, server" autocomplete="off" maxlength="500">
+              <span class="field-hint">Separate words with commas. Up to 20 words, 40 characters each.</span>
+            </label>
+            <div class="form-foot">
+              <p class="form-msg" id="prefs-msg" role="status"></p>
+              <button class="btn btn-primary" type="submit">Save filters</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="inbox-title">
+        <header class="panel-head">
+          <h2 class="panel-title" id="inbox-title"><span class="num">03</span> Inbox</h2>
+          <button class="text-link" type="button" id="mark-all-read">Mark all read</button>
+        </header>
+        <div class="inbox" id="alert-list"></div>
+      </section>
+    </section>
+
+    <!-- ============================================================ CONTROLS -->
+    <section class="view" id="view-controls" data-view="controls">
+      <header class="page-head">
+        <div class="page-head-copy">
+          <p class="eyebrow">Controls <span class="slash">/</span> manual override</p>
+          <h1>Run the <em>machine.</em></h1>
+          <p class="lede">Change a setting and apply it. The bot reads the new values on its next loop — no restart needed.</p>
+        </div>
+      </header>
+
+      <div class="grid-2">
+        <form class="panel form-panel" id="farm-form" novalidate aria-labelledby="farm-title">
+          <header class="panel-head">
+            <h2 class="panel-title" id="farm-title"><span class="num">01</span> Farm</h2>
+            <span class="state-tag" id="farm-tag">OFF</span>
+          </header>
+          <p class="panel-note" id="farm-note" hidden>No farm channel is set. Use <code>.setfarm</code> in the farm channel first.</p>
+          <label class="switch-row">
+            <input class="switch-input" type="checkbox" id="farm-enabled">
+            <span class="switch" aria-hidden="true"></span>
+            <span class="switch-copy"><strong>Auto farm</strong><small>Work, slut and crime loops.</small></span>
+          </label>
+          <div class="field-grid field-grid--spaced">
+            <label class="field">
+              <span class="field-label">Work cooldown</span>
+              <span class="input-unit"><input class="input" type="number" id="farm-work" min="1" max="1440" inputmode="numeric" required><span class="unit">min</span></span>
+            </label>
+            <label class="field">
+              <span class="field-label">Slut cooldown</span>
+              <span class="input-unit"><input class="input" type="number" id="farm-slut-cd" min="1" max="1440" inputmode="numeric" required><span class="unit">min</span></span>
+            </label>
+            <label class="field">
+              <span class="field-label">Crime cooldown</span>
+              <span class="input-unit"><input class="input" type="number" id="farm-crime-cd" min="1" max="1440" inputmode="numeric" required><span class="unit">min</span></span>
+            </label>
+          </div>
+          <label class="switch-row">
+            <input class="switch-input" type="checkbox" id="farm-slut-on">
+            <span class="switch" aria-hidden="true"></span>
+            <span class="switch-copy"><strong>Slut loop</strong><small>Run the slut command on cooldown.</small></span>
+          </label>
+          <label class="switch-row">
+            <input class="switch-input" type="checkbox" id="farm-crime-on">
+            <span class="switch" aria-hidden="true"></span>
+            <span class="switch-copy"><strong>Crime loop</strong><small>Run the crime command on cooldown.</small></span>
+          </label>
+          <label class="switch-row">
+            <input class="switch-input" type="checkbox" id="farm-dep">
+            <span class="switch" aria-hidden="true"></span>
+            <span class="switch-copy"><strong>Auto deposit</strong><small>Deposit after every successful action.</small></span>
+          </label>
+          <div class="form-foot">
+            <p class="form-msg" id="farm-msg" role="status"></p>
+            <button class="btn btn-primary" type="submit">Apply farm</button>
+          </div>
+        </form>
+
+        <form class="panel form-panel" id="casino-form" novalidate aria-labelledby="casino-title">
+          <header class="panel-head">
+            <h2 class="panel-title" id="casino-title"><span class="num">02</span> Casino</h2>
+            <span class="state-tag" id="casino-tag">OFF</span>
+          </header>
+          <p class="panel-note" id="casino-note" hidden>No casino channel is set. Start roulette once in Discord first.</p>
+          <label class="switch-row">
+            <input class="switch-input" type="checkbox" id="casino-enabled">
+            <span class="switch" aria-hidden="true"></span>
+            <span class="switch-copy"><strong>Auto roulette</strong><small>Bet on the color rhythm analyzer.</small></span>
+          </label>
+          <div class="field-grid field-grid--2 field-grid--spaced">
+            <label class="field">
+              <span class="field-label">Base bet</span>
+              <span class="input-unit"><input class="input" type="text" id="casino-base" inputmode="numeric" pattern="[1-9][0-9]{0,8}" maxlength="9" autocomplete="off" required><span class="unit">coins</span></span>
+            </label>
+            <label class="field">
+              <span class="field-label">Max bet</span>
+              <span class="input-unit"><input class="input" type="text" id="casino-max" inputmode="numeric" pattern="[1-9][0-9]{0,8}" maxlength="9" autocomplete="off" required><span class="unit">coins</span></span>
+            </label>
+          </div>
+          <p class="hint">The max bet is used when the analyzer sees a streak of two or more. Both values are whole numbers.</p>
+          <div class="form-foot">
+            <p class="form-msg" id="casino-msg" role="status"></p>
+            <button class="btn btn-primary" type="submit">Apply casino</button>
+          </div>
+        </form>
+
+        <form class="panel form-panel form-panel--wide" id="afk-form" novalidate aria-labelledby="afk-title">
+          <header class="panel-head">
+            <h2 class="panel-title" id="afk-title"><span class="num">03</span> Presence</h2>
+            <span class="state-tag" id="afk-tag">ACTIVE</span>
+          </header>
+          <label class="switch-row">
+            <input class="switch-input" type="checkbox" id="afk-enabled">
+            <span class="switch" aria-hidden="true"></span>
+            <span class="switch-copy"><strong>AFK auto-reply</strong><small>Answer DMs and pings with a short notice.</small></span>
+          </label>
+          <label class="field field--spaced">
+            <span class="field-label">AFK message</span>
+            <input class="input" type="text" id="afk-message" maxlength="200" autocomplete="off" placeholder="I'm currently AFK">
+            <span class="field-hint">Shown as “[AFK] your message”. Up to 200 characters.</span>
+          </label>
+          <div class="switch-grid">
+            <label class="switch-row">
+              <input class="switch-input" type="checkbox" id="afk-dm">
+              <span class="switch" aria-hidden="true"></span>
+              <span class="switch-copy"><strong>Reply to DMs</strong><small>Answer direct messages automatically.</small></span>
+            </label>
+            <label class="switch-row">
+              <input class="switch-input" type="checkbox" id="afk-ping">
+              <span class="switch" aria-hidden="true"></span>
+              <span class="switch-copy"><strong>Reply to pings</strong><small>Answer messages that mention you.</small></span>
+            </label>
+          </div>
+          <div class="form-foot">
+            <p class="form-msg" id="afk-msg" role="status"></p>
+            <button class="btn btn-primary" type="submit">Apply presence</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================================ ACTIVITY -->
+    <section class="view" id="view-activity" data-view="activity">
+      <header class="page-head">
+        <div class="page-head-copy">
+          <p class="eyebrow">Activity <span class="slash">/</span> event stream</p>
+          <h1>Every move, <em>on record.</em></h1>
+          <p class="lede">The bot's log, streamed live. Filter it down when you are hunting for a specific loop or error.</p>
+        </div>
+      </header>
+
+      <section class="panel panel--terminal" aria-label="Live event stream">
+        <header class="panel-head panel-head--wrap">
+          <div class="filters" role="group" aria-label="Filter log levels">
+            <button class="filter is-active" type="button" data-filter="all">All</button>
+            <button class="filter" type="button" data-filter="system">System</button>
+            <button class="filter" type="button" data-filter="command">Command</button>
+            <button class="filter" type="button" data-filter="farm">Farm</button>
+            <button class="filter" type="button" data-filter="casino">Casino</button>
+            <button class="filter" type="button" data-filter="error">Error</button>
+          </div>
+          <div class="log-actions">
+            <button class="text-link" type="button" id="log-pause">Pause</button>
+            <button class="text-link" type="button" id="log-clear">Clear view</button>
+          </div>
+        </header>
+        <div class="stream" id="log-stream" role="log" aria-live="off"></div>
+      </section>
+    </section>
+
+    <!-- ============================================================== DEVICE -->
+    <section class="view" id="view-device" data-view="device">
+      <header class="page-head">
+        <div class="page-head-copy">
+          <p class="eyebrow">Device <span class="slash">/</span> access</p>
+          <h1>Carry the <em>console.</em></h1>
+          <p class="lede">Install the web app on your phone or desktop. Then lock the console down with a strong password and two-factor authentication.</p>
+        </div>
+      </header>
+
+      <div class="grid-2">
+        <section class="panel install-panel" aria-labelledby="install-title">
+          <header class="panel-head">
+            <h2 class="panel-title" id="install-title"><span class="num">01</span> Install the app</h2>
+            <span class="state-tag" id="install-tag">WEB</span>
+          </header>
+          <div class="install-body">
+            <div class="phone" aria-hidden="true">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-top"><span class="phone-dot"></span><span>SPYWARE</span></div>
+                <div class="phone-card">
+                  <span class="phone-label">LINK</span>
+                  <strong id="phone-status">WAITING</strong>
+                </div>
+                <div class="phone-card phone-card--accent">
+                  <span class="phone-label">NEXT SIGNAL</span>
+                  <strong>PUSH READY</strong>
+                </div>
+                <div class="phone-lines"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="install-copy">
+              <p class="panel-lede">Add the console to your home screen. It opens full-screen, keeps your session and receives push notifications.</p>
+              <button class="btn btn-primary" type="button" id="install-btn">Install app</button>
+              <p class="form-msg" id="install-msg" role="status"></p>
+              <ol class="steps">
+                <li><span class="step-key">Android</span> Chrome menu → <em>Install app</em> or <em>Add to Home screen</em>.</li>
+                <li><span class="step-key">iPhone</span> Safari → Share → <em>Add to Home Screen</em>. Open the installed app, then enable notifications under Alerts.</li>
+                <li><span class="step-key">Desktop</span> Use the install icon in the address bar, or the button above.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="access-title">
+          <header class="panel-head">
+            <h2 class="panel-title" id="access-title"><span class="num">02</span> Access</h2>
+            <span class="state-tag" id="totp-tag">2FA OFF</span>
+          </header>
+
+          <div class="security-block">
+            <div class="security-head">
+              <h3 class="sub-title">Two-factor authentication</h3>
+              <p class="sub-note">A 6-digit code from your authenticator app, checked after your password.</p>
+            </div>
+            <button class="btn btn-ghost" type="button" id="totp-start">Set up 2FA</button>
+
+            <div class="totp-setup" id="totp-setup" hidden>
+              <p class="hint">Add this key to your authenticator app as a time-based account (6 digits, 30 seconds):</p>
+              <div class="secret-row">
+                <code class="secret" id="totp-secret"></code>
+                <button class="btn btn-ghost btn-sm" type="button" id="totp-copy">Copy</button>
+              </div>
+              <form id="totp-enable-form" class="inline-form" novalidate>
+                <label class="field field--code">
+                  <span class="field-label">6-digit code</span>
+                  <input class="input input--code" type="text" id="totp-enable-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+                </label>
+                <button class="btn btn-primary" type="submit">Verify &amp; enable</button>
+              </form>
+              <p class="form-msg" id="totp-msg" role="status"></p>
+            </div>
+
+            <form id="totp-disable-form" class="inline-form" hidden novalidate>
+              <label class="field field--grow">
+                <span class="field-label">Password to turn off 2FA</span>
+                <input class="input" type="password" id="totp-disable-password" autocomplete="current-password" required>
+              </label>
+              <button class="btn btn-danger" type="submit">Turn off 2FA</button>
+              <p class="form-msg" id="totp-disable-msg" role="status"></p>
+            </form>
+          </div>
+
+          <hr class="rule">
+
+          <form id="password-form" class="security-block" novalidate>
+            <div class="security-head">
+              <h3 class="sub-title">Change password</h3>
+              <p class="sub-note">At least 10 characters. Other signed-in devices are logged out.</p>
+            </div>
+            <label class="field">
+              <span class="field-label">Current password</span>
+              <input class="input" type="password" id="pw-current" autocomplete="current-password" required>
+            </label>
+            <div class="field-grid field-grid--2">
+              <label class="field">
+                <span class="field-label">New password</span>
+                <input class="input" type="password" id="pw-new" autocomplete="new-password" minlength="10" required>
+              </label>
+              <label class="field">
+                <span class="field-label">Repeat new password</span>
+                <input class="input" type="password" id="pw-confirm" autocomplete="new-password" minlength="10" required>
+              </label>
+            </div>
+            <div class="form-foot">
+              <p class="form-msg" id="pw-msg" role="status"></p>
+              <button class="btn btn-primary" type="submit">Update password</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <footer class="app-foot">
+        <span>SPYWARE Control Console</span>
+        <span>Self-hosted · v1.0</span>
+      </footer>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Console sections">
+    <button class="tab is-active" type="button" data-route="overview" aria-current="page">
+      <svg class="icon"><use href="#i-eye"/></svg><span>Overview</span>
+    </button>
+    <button class="tab" type="button" data-route="alerts">
+      <svg class="icon"><use href="#i-bell"/></svg><span>Alerts</span><span class="tab-badge" id="tab-unread" hidden>0</span>
+    </button>
+    <button class="tab" type="button" data-route="controls">
+      <svg class="icon"><use href="#i-sliders"/></svg><span>Controls</span>
+    </button>
+    <button class="tab" type="button" data-route="activity">
+      <svg class="icon"><use href="#i-pulse"/></svg><span>Activity</span>
+    </button>
+    <button class="tab" type="button" data-route="device">
+      <svg class="icon"><use href="#i-phone"/></svg><span>Device</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">JavaScript is required to use the console.</div></noscript>
+</body>
+</html>

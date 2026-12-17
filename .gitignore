@@ -1,0 +1,6 @@
+# Private operator data: auth hashes, sessions, VAPID keys, push subscriptions
+data/
+__pycache__/
+*.pyc
+*.pem
+*.tmp

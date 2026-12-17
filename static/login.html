@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090c09">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Sign in to the self-hosted SPYWARE console.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sign in — SPYWARE</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SPYWARE">
+  <link rel="stylesheet" href="/assets/css/base.css?v=1">
+  <link rel="stylesheet" href="/assets/css/login.css?v=1">
+  <script src="/assets/js/login.js?v=1" defer></script>
+</head>
+<body class="login-body">
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="login-shell">
+    <section class="login-brand">
+      <a class="brand" href="/login" aria-label="SPYWARE console">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M17 47 47 17" stroke="#d7ff4d" stroke-width="4.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-word">
+          <span class="brand-name">SPYWARE</span>
+          <span class="brand-sub">Control console</span>
+        </span>
+      </a>
+
+      <div class="login-hero">
+        <p class="eyebrow">Private operations console</p>
+        <h1>Stay in the loop, <em>even in silence.</em></h1>
+        <p class="lede">Push alerts, bot controls and live logs in one quiet place. Built to stay out of the way until something needs you.</p>
+      </div>
+
+      <ul class="login-points">
+        <li><span class="pt-num">01</span> Instant alerts for DMs, mentions and keywords</li>
+        <li><span class="pt-num">02</span> Controls and logs from any device</li>
+        <li><span class="pt-num">03</span> Hashed password, optional 2FA, HTTPS only</li>
+      </ul>
+      <p class="login-foot">Authorised operators only.</p>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-card bracket">
+        <p class="eyebrow">Authentication</p>
+        <h2 class="login-title">Sign in</h2>
+
+        <form id="login-form" novalidate>
+          <div id="login-step-password">
+            <label class="field">
+              <span class="field-label">Operator password</span>
+              <span class="password-wrap">
+                <input class="input" type="password" id="login-password" autocomplete="current-password" spellcheck="false" autocapitalize="off" required>
+                <button class="pw-toggle" type="button" id="login-toggle-pw" aria-label="Show password">Show</button>
+              </span>
+            </label>
+          </div>
+
+          <div id="login-step-code" hidden>
+            <p class="hint" id="login-code-hint">Enter the 6-digit code from your authenticator app.</p>
+            <label class="field">
+              <span class="field-label">Verification code</span>
+              <input class="input input--code" type="text" id="login-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" spellcheck="false">
+            </label>
+          </div>
+
+          <p class="login-error" id="login-error" role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit" id="login-submit">Unlock console</button>
+          <button class="text-link login-back" type="button" id="login-back" hidden>Use password again</button>
+        </form>
+
+        <p class="login-note">Sessions last up to 14 days on this device. Failed attempts are rate limited, and every request runs over HTTPS.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
